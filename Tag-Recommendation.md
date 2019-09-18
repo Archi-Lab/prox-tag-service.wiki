@@ -11,5 +11,51 @@ Die Berechnung der vorgeschlagenen Tags findet in der Klasse "TagRecommendationC
 4. Schlussendlich wird die Liste an vorgeschlagenen Tags absteigend nach der Häufigkeit in Verbindung mit anderen Tags sortiert und ab einer bestimmten Anzahl abgeschnitten. So kann beispielsweise für bestimmte fünf Tags geschaut werden, welche weiteren zehn Tags für den Nutzer am ehesten in Frage kommen.
 
 ## REST-API
-Die Tag Vorschläge können über einen API Aufruf auf die URL "/tagRecommendations?tags=id1,id2" bezogen werden. Dabei werden in der URL eine Reihe von Tag-Ids übergeben, welche den Tags gehören, auf dessen Basis eine Liste von vorgeschlagenen Tags generiert werden soll. Bei der API-Schnittstelle handelt es sich hierbei um einen Level 3 REST Controller, welche den vorgeschlagenen Tags als Ressource Links anfügt. 
+Die Tag Vorschläge können über einen API Aufruf auf die URL "/tagRecommendations?tags=id1,id2" bezogen werden. Dabei werden in der URL eine Reihe von Tag-Ids übergeben, welche den Tags gehören, auf dessen Basis eine Liste von vorgeschlagenen Tags generiert werden soll. Bei der API-Schnittstelle handelt es sich hierbei um einen Level 3 REST Controller, welche den vorgeschlagenen Tags als Ressource Links anfügt. Eine Antwort der API könnte beispielsweise wie folgt aussehen:
+
+```json
+{
+  "_embedded" : {
+    "tags" : [ {
+      "id" : "bf3b9125-740b-4d09-910d-6b34c42d1f23",
+      "tagName" : "informatik",
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:9003/tags/bf3b9125-740b-4d09-910d-6b34c42d1f23"
+        },
+        "tag" : {
+          "href" : "http://localhost:9003/tags/bf3b9125-740b-4d09-910d-6b34c42d1f23"
+        }
+      }
+    }, {
+      "id" : "9ad36352-8a0b-455c-8126-fd156a249622",
+      "tagName" : "microservices",
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:9003/tags/9ad36352-8a0b-455c-8126-fd156a249622"
+        },
+        "tag" : {
+          "href" : "http://localhost:9003/tags/9ad36352-8a0b-455c-8126-fd156a249622"
+        }
+      }
+    }, {
+      "id" : "f39e7673-0da5-4b94-9f6b-adf27286ae46",
+      "tagName" : "ddd",
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:9003/tags/f39e7673-0da5-4b94-9f6b-adf27286ae46"
+        },
+        "tag" : {
+          "href" : "http://localhost:9003/tags/f39e7673-0da5-4b94-9f6b-adf27286ae46"
+        }
+      }
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:9003/tagRecommendations/?tags=d90feb62-a655-444a-95e5-9f2a27237338"
+    }
+  }
+}
+```
 
