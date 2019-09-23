@@ -1,5 +1,5 @@
 # Tag Recommendations
-Durch Tag Recommendations soll es ermöglicht werden, zu einer Liste von Tags eine weitere Liste von vorgeschlagenen Tags zu erhalten. Diese Liste an vorgeschlagenen Tags enthält Tags, welche der Nutzer höchwahrscheinlich zusätzlich zu den bisherigen Tags verknüpfen möchte. Berechnet wird diese Liste anhand der 
+Durch Tag Recommendations soll es ermöglicht werden, zu einer Liste von Tags eine weitere Liste von vorgeschlagenen Tags zu erhalten. Diese Liste an vorgeschlagenen Tags enthält Tags, welche der Nutzer höchstwahrscheinlich zusätzlich zu den bisherigen Tags verknüpfen möchte. Berechnet wird diese Liste anhand der 
 [Tag Counter](https://github.com/Archi-Lab/prox-tag-service/wiki/Tag-Counter), welche angeben, wie oft Tags miteinander genutzt wurden.
      
 ## Recommendation Calculator 
