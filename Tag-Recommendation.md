@@ -11,7 +11,7 @@ Die Berechnung der vorgeschlagenen Tags findet in der Klasse "TagRecommendationC
 4. Schlussendlich wird die Liste an vorgeschlagenen Tags absteigend nach der Häufigkeit in Verbindung mit anderen Tags sortiert und ab einer bestimmten Anzahl abgeschnitten. So kann beispielsweise für bestimmte fünf Tags geschaut werden, welche weiteren zehn Tags für den Nutzer am ehesten in Frage kommen.
 
 ## REST-API
-Die Tag Vorschläge können über einen API Aufruf auf die URL "/tagRecommendations?tags=id1,id2" bezogen werden. Dabei werden in der URL eine Reihe von Tag-Ids übergeben, welche den Tags gehören, auf dessen Basis eine Liste von vorgeschlagenen Tags generiert werden soll. Bei der API-Schnittstelle handelt es sich hierbei um einen Level 3 REST Controller, welche den vorgeschlagenen Tags als Ressource Links anfügt. Eine Antwort der API könnte beispielsweise wie folgt aussehen:
+Die Tag Vorschläge können über einen API Aufruf auf die URL "tags/search/tagRecommendations?tagIds=id1,id2" bezogen werden. Dabei werden in der URL eine Reihe von Tag-Ids übergeben, welche den Tags gehören, auf dessen Basis eine Liste von vorgeschlagenen Tags generiert werden soll. Bei der API-Schnittstelle handelt es sich hierbei um einen Level 3 REST Controller, welche den vorgeschlagenen Tags als Ressource Links anfügt. Eine Antwort der API könnte beispielsweise wie folgt aussehen:
 
 ```json
 {
@@ -53,7 +53,7 @@ Die Tag Vorschläge können über einen API Aufruf auf die URL "/tagRecommendati
   },
   "_links" : {
     "self" : {
-      "href" : "http://localhost:9003/tagRecommendations/?tags=d90feb62-a655-444a-95e5-9f2a27237338"
+      "href" : "http://localhost:9003/tags/search/tagRecommendations/?tagIds=d90feb62-a655-444a-95e5-9f2a27237338"
     }
   }
 }
