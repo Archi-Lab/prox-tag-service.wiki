@@ -29,8 +29,6 @@ Pfad: /tags/
 
 Ein Tag ist ein Label für ein Projekt. Sie haben jeweils einen einzigartigen Namen. Einen Projekt können meherere Tags zugeordnet sein.
 
-Weiterhin gibt es zu jedem Tag auch TagRecommendations. Diese sind unter der Addresse /TagRecommendations/{tag-id} erreichbar.
-
 | Feld    | Type | Beschreibung         | Constraints  |
 | ------- | ---- | -------------------- | ------------ |
 | id      | UUID | Die ID des Elementes | Primary Key  |
@@ -65,6 +63,11 @@ Link zu search: "https://api.prox.archi-lab.io/tags/search"
 | ------------------------------------------------------------ |
 | `https://api.prox.archi-lab.io/tags/search/findByTagName_TagNameContaining{?tagName}` |
 | Es wird nach allen Tags gesucht, die den mitgelieferten Substring im Namen haben. |
+
+| tagRecommendations                                           |
+| ------------------------------------------------------------ |
+| `https://api.prox.archi-lab.io/tags/search/tagRecommendations{?tagIds}` |
+| Es werden Tag Recommendations zurück gegeben. Dabei wird für jeden angegebenen Tag von der mitgegebenen Liste von tagIds geschaut, mit welchen anderen Tags dieser wie oft in Beziehung steht. Es werden die Tags nach Häufigkeit geordnet zurück gegeben. |
 
 
 
