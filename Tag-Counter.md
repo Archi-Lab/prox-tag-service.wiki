@@ -41,3 +41,27 @@ tagCounter:
        seconds: 10
   minutes: 120
 ```
+
+## Aktualisierung bei Änderung der TagCollection-Tag Association 
+Ein Problem bei der Aktualisierung der Tag-Counter über einen Timer stellt die verzögerte Berechnung der Tag-Counter dar, wenn eine neue Liste von Tags festgelegt wird. Um diesem Problem entgegenzuwirken, wurde schlussendlich ein Konzept ohne Timer implementiert. Mithilfe eines RepositoryEventListeners können die POST, PUT und PATCH Anfragen auf die Association einer TagCollection abgefangen werden.
+
+```java
+@Component
+@RepositoryEventHandler
+public class TagCollectionEventHandler {
+
+  @Autowired
+  private TagCounterUpdater tagCounterUpdater;
+
+
+  @HandleBeforeLinkSave
+  public void handleTagCollectionUpdate(TagCollection tagCollection, List<Tag> oldTags) {
+    tagCounterUpdater.updateTagCounter(tagCollection, oldTags);
+  }
+}
+```
+
+Die bestehenden Tag-Counter werden nun bei einer Änderung der Tags für eine TagCollection wie folgt aktualisiert:
+
+- Falls vorher schon Tags für die TagCollection vorhanden waren, werden die Vorkommen aus den bestehenden Tag-Countern entfernt.
+- Die Vorkommen der neu verknüpften Tags werden additiv auf die bestehenden Tag Counter aufgezählt, sodass eine komplette Neuberechnung der Tag-Counter nicht vonnöten ist.
