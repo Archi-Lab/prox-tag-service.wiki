@@ -16,10 +16,10 @@ Pfad: /tags/
 
   "_links" : {
     "self" : {
-      "href" : "http://localhost:9002/projectTags/d84056d7-c34a-47f8-a804-a7d4ed648c13"
+      "href" : "http://api.prox.archi-lab.io/projectTags/d84056d7-c34a-47f8-a804-a7d4ed648c13"
     },
     "tag" : {
-      "href" : "http://localhost:9002/projectTags/d84056d7-c34a-47f8-a804-a7d4ed648c13"
+      "href" : "http://api.prox.archi-lab.io/projectTags/d84056d7-c34a-47f8-a804-a7d4ed648c13"
     }
   }
 }
