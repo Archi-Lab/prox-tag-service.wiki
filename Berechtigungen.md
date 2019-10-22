@@ -17,8 +17,18 @@ Ressource: **TagCollection**
 Pfad: /tagCollections/  
 **Erlaubte Berechtigungen ** 
 
-| Rolle     | Aktion                                       |
-| --------- | -------------------------------------------- |
-| Alle      | Get, Head, Options                           |
-| professor | Post, Put, Delete, Patch, Get, Head, Options |
+| Rolle     | Aktion                          |
+| --------- | ------------------------------- |
+| Alle      | Get, Head, Options              |
+| professor | Put,  Patch, Get, Head, Options |
+
+
+
+Ressource: **TagRecommendation**  
+Pfad: /tagRecommendations/  
+**Erlaubte Berechtigungen **  
+
+| Rolle | Aktion |
+| ----- | ------ |
+| Alle  | Get    |
 
